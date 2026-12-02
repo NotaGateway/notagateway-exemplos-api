@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || parse_url($_SERVER['REQUEST_URI'], 
     exit;
 }
 
-$aviso = json_decode(str_replace(["\r", "\n", "\t"], ' ', file_get_contents('php://input')), true);
+$aviso = json_decode(file_get_contents('php://input'), true);
 if (!is_array($aviso)) {
     http_response_code(400);
     exit;
@@ -52,7 +52,7 @@ if ($texto === false || curl_getinfo($ch, CURLINFO_HTTP_CODE) >= 400) {
     http_response_code(500);
     exit;
 }
-$nota = json_decode(str_replace(["\r", "\n", "\t"], ' ', $texto), true);
+$nota = json_decode($texto, true);
 
 if ($nota['status'] !== $aviso['nfeStatus']) {
     error_log("Status diferente na API ({$nota['status']}); aviso ignorado.");

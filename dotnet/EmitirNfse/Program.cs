@@ -83,12 +83,9 @@ for (var tentativa = 0; tentativa < 36; tentativa++)
 Console.WriteLine($"A nota ainda não chegou a um status final. Consulte de novo pelo nfeId {nfeId}.");
 return 2;
 
-// O motivo da negativa pode vir com quebras de linha cruas dentro do texto,
-// o que o System.Text.Json recusa. Trocar por espaço resolve sem mudar o conteúdo.
 static async Task<JsonElement> LerJson(HttpResponseMessage resposta)
 {
-    var texto = (await resposta.Content.ReadAsStringAsync())
-        .Replace('\r', ' ').Replace('\n', ' ').Replace('\t', ' ');
+    var texto = await resposta.Content.ReadAsStringAsync();
     if (!resposta.IsSuccessStatusCode)
         throw new HttpRequestException($"HTTP {(int)resposta.StatusCode}: {texto}");
     return JsonDocument.Parse(texto).RootElement.Clone();

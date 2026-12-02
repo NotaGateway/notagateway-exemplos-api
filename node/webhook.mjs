@@ -31,7 +31,7 @@ async function consultarNota(nfeId) {
   const resposta = await fetch(`${API_URL}/v1/empresas/${EMPRESA_ID}/nfes/${nfeId}`, {
     headers: { Authorization: `Basic ${API_KEY}` },
   });
-  const texto = (await resposta.text()).replace(/[\r\n\t]/g, " ");
+  const texto = await resposta.text();
   if (!resposta.ok) throw new Error(`HTTP ${resposta.status}: ${texto}`);
   return JSON.parse(texto);
 }
@@ -44,7 +44,7 @@ const servidor = createServer(async (req, res) => {
 
   let aviso;
   try {
-    aviso = JSON.parse((await lerCorpo(req)).replace(/[\r\n\t]/g, " "));
+    aviso = JSON.parse(await lerCorpo(req));
   } catch {
     res.writeHead(400).end();
     return;

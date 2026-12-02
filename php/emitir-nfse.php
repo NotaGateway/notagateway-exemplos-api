@@ -35,8 +35,7 @@ function chamar(string $metodo, string $url, string $apiKey, ?array $corpo = nul
         fwrite(STDERR, "HTTP $codigo: " . ($texto ?: curl_error($ch)) . "\n");
         exit(1);
     }
-    // O motivo da negativa pode vir com quebras de linha cruas dentro do texto.
-    return json_decode(str_replace(["\r", "\n", "\t"], ' ', $texto), true) ?? [];
+    return json_decode($texto, true) ?? [];
 }
 
 $idExterno = 'exemplo-php-' . date('YmdHis');

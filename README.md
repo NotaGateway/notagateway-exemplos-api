@@ -102,12 +102,11 @@ Os receptores fazem três coisas que valem para qualquer integração:
 
 - **Envie a chave do jeito que ela vem.** Ela já está codificada. Não use o modo "usuário e senha" do Basic Auth, porque ele codifica a chave de novo.
 - **Mande um User-Agent.** Sem ele, algumas bibliotecas (como o `urllib` do Python) recebem `403` com `error code: 1010`.
-- **O motivo da negativa pode quebrar o parser.** Na consulta da nota, o `motivoStatus` às vezes vem com quebras de linha cruas dentro do texto, e parsers de JSON estritos recusam. Os exemplos tratam isso.
 - **O endereço do cliente precisa bater com o CNPJ.** Nas cidades do Emissor Nacional, o município do endereço tem que ser o do cadastro do CNPJ (erro `E0244`). O CNPJ dos exemplos é público e fica em Brasília/DF. Troque pelos dados do seu cliente.
 
 ## Testado
 
-Em 02/12/2026, cada exemplo emitiu uma NFS-e autorizada em homologação, em Belo Horizonte/MG, pelo Emissor Nacional. Versões usadas: curl 8.7, Node.js 22, Python 3.9, PHP 8.5 e .NET 10. Os receptores foram testados com os avisos reais dessas notas: aviso válido, repetido, de outra empresa, JSON inválido e status que não confere com a API.
+Em 02/12/2026, cada exemplo emitiu uma NFS-e autorizada em homologação, em Belo Horizonte/MG, pelo Emissor Nacional. Versões usadas: curl 8.7, Node.js 22, Python 3.9, PHP 8.5 e .NET 10. Os receptores foram testados com os avisos reais dessas notas e de uma nota negada: aviso válido, repetido, de outra empresa, JSON inválido e status que não confere com a API.
 
 ## Documentação
 
