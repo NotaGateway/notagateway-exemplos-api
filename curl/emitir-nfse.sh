@@ -48,9 +48,8 @@ echo "Nota enviada. idExterno=${ID_EXTERNO} nfeId=${NFE_ID}"
 # 2. Consultar até um status final (Autorizada ou Negada).
 #    Em produção, prefira o webhook; a consulta serve para testes e conferência.
 for _ in $(seq 1 36); do
-  # tr: o motivo da negativa pode vir com quebras de linha cruas dentro do texto.
   NOTA=$(curl -sS --fail-with-body -H "${AUTH}" \
-    "${API_URL}/v1/empresas/${NG_EMPRESA_ID}/nfes/${NFE_ID}" | tr '\r\n' '  ')
+    "${API_URL}/v1/empresas/${NG_EMPRESA_ID}/nfes/${NFE_ID}")
   STATUS=$(echo "${NOTA}" | jq -r '.status')
   echo "status: ${STATUS}"
   case "${STATUS}" in

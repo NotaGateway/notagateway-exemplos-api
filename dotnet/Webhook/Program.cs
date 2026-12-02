@@ -82,9 +82,7 @@ Console.WriteLine($"Aguardando webhooks em http://localhost:{porta}/webhook/nota
 app.Run($"http://localhost:{porta}");
 return 0;
 
-// O motivo da negativa pode vir com quebras de linha cruas dentro do texto.
-static JsonElement LerJson(string texto) =>
-    JsonDocument.Parse(texto.Replace('\r', ' ').Replace('\n', ' ').Replace('\t', ' ')).RootElement.Clone();
+static JsonElement LerJson(string texto) => JsonDocument.Parse(texto).RootElement.Clone();
 
 static string? Texto(JsonElement json, string campo) =>
     json.TryGetProperty(campo, out var valor) && valor.ValueKind == JsonValueKind.String ? valor.GetString() : null;

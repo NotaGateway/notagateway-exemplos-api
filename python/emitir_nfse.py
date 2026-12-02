@@ -30,8 +30,7 @@ def chamar(metodo, caminho, corpo=None):
             texto = resposta.read().decode("utf-8")
     except urllib.error.HTTPError as erro:
         sys.exit("HTTP {}: {}".format(erro.code, erro.read().decode("utf-8")))
-    # strict=False: o motivo da negativa pode vir com quebras de linha cruas.
-    return json.loads(texto, strict=False) if texto else {}
+    return json.loads(texto) if texto else {}
 
 
 id_externo = "exemplo-python-" + time.strftime("%Y%m%d%H%M%S")

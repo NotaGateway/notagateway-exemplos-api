@@ -30,7 +30,7 @@ def consultar_nota(nfe_id):
     # Sem um User-Agent próprio, o padrão do urllib é bloqueado (erro 1010).
     pedido.add_header("User-Agent", "notagateway-exemplos-api/1.0 (python)")
     with urllib.request.urlopen(pedido, timeout=30) as resposta:
-        return json.loads(resposta.read().decode("utf-8"), strict=False)
+        return json.loads(resposta.read().decode("utf-8"))
 
 
 class Webhook(BaseHTTPRequestHandler):
@@ -43,7 +43,7 @@ class Webhook(BaseHTTPRequestHandler):
             return self.responder(404)
         tamanho = int(self.headers.get("Content-Length", 0))
         try:
-            aviso = json.loads(self.rfile.read(tamanho).decode("utf-8"), strict=False)
+            aviso = json.loads(self.rfile.read(tamanho).decode("utf-8"))
         except ValueError:
             return self.responder(400)
 

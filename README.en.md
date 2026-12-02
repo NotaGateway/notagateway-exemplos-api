@@ -104,12 +104,11 @@ The receivers do three things that apply to any integration:
 
 - **Send the key as it is.** It is already encoded. Don't use Basic Auth's "username and password" mode, which encodes it again.
 - **Send a User-Agent.** Without one, some libraries (such as Python's `urllib`) get `403` with `error code: 1010`.
-- **The rejection reason can break the parser.** When you read an invoice, `motivoStatus` sometimes contains raw line breaks inside the string, which strict JSON parsers refuse. The examples handle this.
 - **The customer's address must match the CNPJ.** In cities on the national NFS-e system (Emissor Nacional), the address city must be the one registered for the CNPJ (error `E0244`). The CNPJ in the examples is public and registered in Brasília/DF. Replace it with your customer's data.
 
 ## Tested
 
-On 02/12/2026 (2 December), each example issued an NFS-e that was authorized in the test environment, in Belo Horizonte/MG, through the Emissor Nacional. Versions used: curl 8.7, Node.js 22, Python 3.9, PHP 8.5 and .NET 10. The receivers were tested with the real notices for those invoices: a valid notice, a repeat, another company, invalid JSON and a status that doesn't match the API.
+On 02/12/2026 (2 December), each example issued an NFS-e that was authorized in the test environment, in Belo Horizonte/MG, through the Emissor Nacional. Versions used: curl 8.7, Node.js 22, Python 3.9, PHP 8.5 and .NET 10. The receivers were tested with the real notices for those invoices and for a rejected one: a valid notice, a repeat, another company, invalid JSON and a status that doesn't match the API.
 
 ## Documentation (in Portuguese)
 

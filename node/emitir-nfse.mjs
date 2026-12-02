@@ -16,10 +16,8 @@ const headers = {
   "Content-Type": "application/json",
 };
 
-// O motivo da negativa pode vir com quebras de linha cruas dentro do texto,
-// o que o JSON.parse recusa. Trocar por espaço resolve sem mudar o conteúdo.
 async function lerJson(resposta) {
-  const texto = (await resposta.text()).replace(/[\r\n\t]/g, " ");
+  const texto = await resposta.text();
   if (!resposta.ok) throw new Error(`HTTP ${resposta.status}: ${texto}`);
   return JSON.parse(texto);
 }
