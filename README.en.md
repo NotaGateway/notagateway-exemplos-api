@@ -117,6 +117,14 @@ On 02/12/2026 (2 December), each example issued an NFS-e that was authorized in 
 - [Webhook](https://docs.notagateway.com.br/docs/webhook.md)
 - [Issuing in the test environment](https://docs.notagateway.com.br/docs/como-emitir-nota-fiscal-em-ambiente-de-homologação.md)
 
+## Libraries from the eNotas Gateway era
+
+If you already use the libraries published back when it was eNotas Gateway, their code is here:
+
+- [eNotasGW/php-client](https://github.com/eNotasGW/php-client): PHP, for NFS-e (Packagist `enotas/php-client`)
+- [eNotasGW/php-client-v2](https://github.com/eNotasGW/php-client-v2): PHP, for NF-e and NFC-e (Packagist `enotas/php-client-v2`)
+- [eNotasGW/.net-client](https://github.com/eNotasGW/.net-client): .NET
+
 ## License
 
 [MIT](LICENSE)
