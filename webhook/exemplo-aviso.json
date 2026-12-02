@@ -1,0 +1,20 @@
+{
+  "tipo": "NFS-e",
+  "empresaId": "00000000-0000-0000-0000-000000000000",
+  "nfeId": "00000000-0000-0000-0000-000000000000",
+  "nfeIdExterno": "exemplo-node-1796237669052",
+  "nfeStatus": "Autorizada",
+  "nfeMotivoStatus": null,
+  "nfeLinkPdf": "https://api.notagateway.com.br/file/.../pdf",
+  "nfeLinkXml": "https://api.notagateway.com.br/file/.../xml",
+  "nfeNumero": "5122",
+  "nfeCodigoVerificacao": "3106200...",
+  "nfeChaveAcesso": "3106200...",
+  "nfeNumeroRps": 9,
+  "nfeSerieRps": "140",
+  "nfeDataCompetencia": "2026-12-02T18:54:29Z",
+  "nfeDataAutorizacao": "2026-12-02T18:54:33Z",
+  "nfeDataCancelamento": null,
+  "instrucoesAutenticidadeNota": null,
+  "nfeWebHookMetadados": null
+}
